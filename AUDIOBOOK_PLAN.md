@@ -387,7 +387,7 @@ Each spike answers one question that could change the design. Throwaway code is 
   - **Checked in `wails dev`:** Download reused the S5 files after hashing (about 2 s, progress shown, `pack.json` written). The pickers listed all 37 voices in 5 groups. A narrator change was saved. A Preview gave an 8.3 s WAV (7.1 s the first time, including starting the voice program; 11 ms when cached). The novel page shows Listen beside Continue.
 - [x] **The voice program is a separate download (decided 29 Nov 2026).** `InkShelfs.exe` stays one small file. Settings → Listening → Download fetches, in one step with one progress bar:
   - The voice from Hugging Face.
-  - The voice program (`inkshelfs-voice.exe`, `ptts_ffi.dll` and their licences, about 20 MB) from the GitHub release `sulaimankhan8/novelarchiver` tag **`voice-1`**.
+  - The voice program (`inkshelfs-voice.exe`, `ptts_ffi.dll` and their licences, about 20 MB) from the GitHub release tag **`voice-1`** (see below for which repo).
   - Details:
     - The program's manifest (`internal/voicepack/voicehost-win-x64.json`) pins each file's URL, size and SHA-256.
     - The program installs to `%LOCALAPPDATA%\InkShelfsoicesoicehost-win-x64\` and is only used if its version marker matches.
@@ -398,8 +398,11 @@ Each spike answers one question that could change the design. Throwaway code is 
     2. Commit the manifest.
     3. Run `publish_voice.ps1`. It refuses to upload unless every file matches the manifest, and creates the release with `--latest=false`, so the download page's `releases/latest/download/InkShelfs.exe` links keep pointing at the app.
   - **Tested:** `TestDownloadVoiceAndProgram` downloads both packs into an empty folder from a local stand-in for Hugging Face and GitHub (47 files, one request each, every hash checked), then speaks a preview through the downloaded program. Asking again makes no requests.
-- [ ] **Publish `voice-1`:** run `publish_voice.ps1`. This needs the owner's go-ahead, since it publishes to GitHub. The current `buildoice` files match the committed manifest. Until it's published, Download fails at the program step on machines without a developer build.
-- [ ] **Not yet checked:** a real download from Hugging Face and GitHub over the internet (only the local-reuse path and a test server were exercised), and whether `?listen=1` starts playing without a second click after the page loads.
+- [x] **Published `voice-1` (29 Nov 2026), for now in the dev repo:** `sulaimankhan8/scrapingNovelsCauseUnemployed`, branch **`listen-mode`** (commit `d774c2c`), as a pre-release that isn't latest, with its tag pointing at `listen-mode`.
+  - **Why the dev repo:** the product repo `novelarchiver` has a separate, squashed history, so pushing this branch there would have added about 46 development commits. `novelarchiver`'s latest stays InkShelfs 3.2.1.
+  - **To move it later:** run `build_voice.ps1 -Release voice-N -Repo sulaimankhan8/novelarchiver`, commit the manifest, then run `publish_voice.ps1`.
+  - **Real download checked:** an empty folder downloaded the voice and the program from Hugging Face and the release (94.7 MB in 66 s), verified every file, used the downloaded program and spoke a preview.
+- [ ] **Not yet checked:** whether `?listen=1` starts playing without a second click after the page loads.
 - [x] **Storage: the chapter cache from §3.7 (built 28 Nov 2026).**
   - **Clips:** moved into `audio/<ch>/clips/`, kept while a chapter renders (a cancelled render resumes without re-synthesizing), and deleted once it completes.
   - **`internal/listen/cache.go`:** the `<library>/audio-cache.json` index, rebuilt from disk if missing or damaged. Eviction deletes chapters heard to the end first, then partial renders, then least recently used, until both limits hold. The playing, rendering and next chapters are never deleted.
