@@ -292,6 +292,9 @@ Each spike answers one question that could change the design. Throwaway code is 
 **S1 done (27 Nov 2026).** Results are in [reports/listen-spikes.md](reports/listen-spikes.md).
 - **Gate tripped.** sherpa-onnx 2.0.3 silently skips every word missing from Kokoro's lexicon, about 5% of spoken words in the library. Go suffix rules halve that, and what's left is names. So Kokoro is always fed Go-built phonemes (`PhonemeCodepoints`), which also makes S4 moot.
 - **Speed on a Ryzen 5 5500U with 6 GB RAM is RTF 1.09 at best,** too slow for live playback. **S5 (Phonon on Windows) is next** and decides the desktop default.
+- **S2 done (29 Nov 2026) on a realme RMX3710 (Helio-class MT6769H, 2× A76 + 6× A55).** Phonon runs at RTF 0.90 sustained on 8 threads (1.1x), 0.92 on 4, 1.26 on 1. First audio takes about 190 ms, and peak memory is 470 MB on 8 threads. The 4-bit model doesn't help.
+  - **Android needs a device tier and a prepare-ahead mode:** render the following chapters while one plays and while charging, start once about 30 s is ready, and fall back to the system voice on phones slower than real time.
+  - Details and the Phase 3 changes are in [reports/listen-spikes.md](reports/listen-spikes.md#s2-phonon-31m-on-a-budget-android-phone-29-nov-2026).
 - **S5 done (27 Nov 2026).** Phonon 31M on this laptop runs at RTF 0.34 on 4 threads (0.42 on 1), keeping up to 2.4–2.9x playback.
   - First audio arrives in 60–170 ms, peak RAM is 255–359 MB, and the DLL is 16 MB.
   - It drops no words, and the download is 74 MB including 37 English voices.

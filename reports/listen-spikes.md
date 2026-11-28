@@ -4,6 +4,43 @@ Phase 0 of [AUDIOBOOK_PLAN.md](../AUDIOBOOK_PLAN.md). One section per spike, new
 
 ---
 
+## S2: Phonon 31M on a budget Android phone (29 Nov 2026)
+
+**Setup**
+- **Phone:** realme RMX3710, MediaTek MT6769H (2× Cortex-A76 at 2.0 GHz plus 6× Cortex-A55 at 1.8 GHz, with dotprod and fp16), 5.6 GB RAM, Android 15 (SDK 35), on USB power. Battery Saver was off.
+- **Runtime:** `libptts_ffi.so`, the same xn-ptts commit as Windows, built for `aarch64-linux-android` with the NDK 29 clang, `+dotprod,+fp16`, and **16 KB-aligned** LOAD segments (`0x4000`). It is 7.5 MB. Cargo was pointed at the NDK directly; `cargo-ndk` wasn't needed.
+- **Test:** a cgo benchmark run over `adb` from `/data/local/tmp`, with no app ([spikes/phonon-s2](../spikes/phonon-s2)). It used the same 180 units as S1 and S5, with the Miles voice.
+
+| Setup (20 units unless noted) | RTF | Keeps up to | First audio (median) | Peak RAM |
+|---|---|---|---|---|
+| 1 thread | 1.26 | 0.8x | 313 ms | 209 MB |
+| 2 threads, pinned to the 2 A76 cores | 1.33 | 0.8x | 195 ms | 232 MB |
+| 2 threads | 1.18 | 0.8x | 274 ms | 244 MB |
+| 4 threads | 0.92 | 1.1x | 192 ms | 298 MB |
+| 8 threads | 0.86 | 1.2x | 164 ms | 415 MB |
+| **8 threads, all 180 units (sustained, about 11 min of audio)** | **0.90** | **1.1x** | 187 ms | 471 MB |
+| 4-bit model (`model.q4k.gguf`, 4 / 8 threads) | 0.93 / 0.86 | — | ~195 ms | 311 / 438 MB |
+
+- **Heat:** the battery went from 35.5 °C to 37.1 °C over the sustained run, so there was no meaningful throttling.
+- **The 4-bit model doesn't help.** It needed a one-line patch to load, which was reverted afterwards. Phonon is limited by computation, not memory bandwidth, on this chip.
+- **Sample:** `spikes/phonon-s2/out/phone_phonon_eldr_ch3.wav` is the first 20 lines as the phone made them.
+
+### Verdict
+
+On a budget phone, Phonon **only just keeps up at 1x** when using every core. That misses the plan's S2 bar (RTF under 0.33 on mid-range) by a wide margin. The vendor's 24x is a flagship (Snapdragon 8 Elite) number. **Phonon is still the Android voice:** it is the fastest permissively licensed option (Kokoro would be several times slower), it starts speaking in under 200 ms, and its quality is the same as on the desktop. But Android listening must be built around **rendering ahead**, not rendering live.
+
+### What changes in Phase 3
+
+| Item | Decision |
+|---|---|
+| Device tier | On first use, synthesize two test sentences and store the phone's RTF. **≤ 0.5:** live, like the desktop. **0.5–1.0** (this phone): "prepare ahead". **> 1.0:** the system voice (`TextToSpeech`) for live listening, with Phonon only for chapters prepared ahead. |
+| Prepare-ahead mode | While a chapter plays, keep rendering the following chapters (the §3.7 cache already keeps them). Start playback once at least about 30 s is ready. Live playback is capped at about 1/RTF (1.1x here); any speed works for chapters already rendered, since speed is applied at playback. |
+| Background rendering | Use all cores when charging or idle (a `mediaProcessing` foreground service or WorkManager job, as planned for Phase 6, now needed in Phase 3), and 4 threads while playing, to keep the phone responsive and cool. |
+| Memory | 8 threads peaks at about 470 MB. Stay at 4 threads when the phone reports low memory (`ActivityManager.isLowRamDevice` / `MemoryInfo.lowMemory`). |
+| Build | `build_apk.ps1` gets an ARM64 Cargo step using the NDK clang (the same flags as here). The library is 16 KB aligned, which Android 15 needs. Only `arm64-v8a` ships, plus `x86_64` for the emulator. |
+
+---
+
 ## S5: Phonon 31M on Windows (27 Nov 2026)
 
 **Setup**
