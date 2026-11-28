@@ -1,0 +1,13 @@
+﻿lexicon-us-en.txt: 178401 words
+
+== Endless Leveling Done Right! (859 chapters)
+spoken words 1148963, unknown to Kokoro 48755 (4.24%), distinct unknown 2478
+  of the unknown words: 24020 (49%) are names the detector already lists; the rest is 2.15% of all words
+  top unknown: renard*×1578 latifa*×1414 lavinia*×1405 fran*×1345 wanted×1064 vaan*×1062 nessia*×1059 evangeline*×975 students×954 monsters×930 lapiz*×890 lumi*×775 astrea*×752 aeris*×696 lotte*×600 efa*×475 eleanora*×474 frieden*×440 believed×430 minutes×429 arrived×357 shouted×350 opened×335 aetherion*×331 worshipers×317 elaine*×305 returned×303 solara*×299 diona*×297 noelle*×295 towards×290 oathkeeper*×265 latifa's×263 noticed×250 stratos*×244 luthor*×244 realized×242 enemies×240 commented×235 celestria*×227
+  top unknown that are NOT detected names: wanted×1064 students×954 monsters×930 believed×430 minutes×429 arrived×357 shouted×350 opened×335 worshipers×317 returned×303 towards×290 latifa's×263 noticed×250 realized×242 enemies×240 commented×235 fran's×196 remained×193 goblins×192 renard's×184 teenagers×182 unleashed×169 memories×166 hy×163 abilities×147 explained×144 remembered×144 inquired×140 bodies×140 vaan's×138 promised×128 injuries×126 evangeline's×123 royale×121 heroes×121 activated×121 lavinia's×120 warriors×118 treated×116 dryads×106
+
+== Investing in My Crippled Wife: Every Return Makes Me Stronger (414 chapters)
+spoken words 478831, unknown to Kokoro 22378 (4.67%), distinct unknown 1597
+  of the unknown words: 11249 (50%) are names the detector already lists; the rest is 2.32% of all words
+  top unknown: soren*×4781 ethea*×1918 ryan*×689 soren's×513 zura*×372 clara*×365 ethea's×340 wanted×268 opened×226 remained×210 nura*×185 minutes×176 darian*×156 malakor*×145 seria*×143 returns×138 ryan's×134 nuelia*×134 darius*×127 craig*×125 elenaria*×124 explained×121 abilities×114 noticed×108 pathways×107 arrived×107 returned×106 details×105 realized×104 zoe*×98 everly*×97 carrying×93 valmere*×86 asad*×85 urgh×85 monsters×84 credits×84 bowed×81 faris*×80 marron*×79
+  top unknown that are NOT detected names: soren's×513 ethea's×340 wanted×268 opened×226 remained×210 minutes×176 returns×138 ryan's×134 explained×121 abilities×114 noticed×108 pathways×107 arrived×107 returned×106 details×105 realized×104 carrying×93 urgh×85 monsters×84 credits×84 bowed×81 replaced×76 swallowed×72 memories×72 ingredients×69 effects×69 questions×68 moments×66 hesitated×63 washed×63 sealed×61 movements×61 mentioned×58 outcasts×57 erupted×57 narrowed×57 parents×55 hehe×55 activated×54 nura's×52

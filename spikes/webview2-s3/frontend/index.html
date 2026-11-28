@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>S3</title>
+<style>body{font:15px system-ui;background:#16181c;color:#e7e2d9;padding:20px}button{font:inherit;padding:8px 14px;margin:4px}#s{white-space:pre;color:#9a958c}</style>
+</head><body>
+<h2>InkShelfs S3: WebView2 media session test</h2>
+<button id="play">Play</button><button id="pause">Pause</button><button id="seek">Seek to 60 s</button><button id="fast">1.5x</button>
+<button id="nav">Navigate to page 2</button>
+<div id="s"></div>
+<script>
+const L = e => fetch('/log?e=' + encodeURIComponent(e)).catch(() => {});
+const s = document.getElementById('s');
+const a = new Audio('/audio/chapter.wav');
+a.preload = 'auto';
+a.volume = 0.15;
+window.addEventListener('error', e => L('js error ' + e.message));
+L('page loaded; mediaSession=' + ('mediaSession' in navigator) + ' UA=' + navigator.userAgent);
+
+if ('mediaSession' in navigator) {
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: 'Chapter 3: Status Open!', artist: 'Endless Leveling Done Right', album: 'InkShelfs',
+    artwork: [{ src: '/cover.jpg', sizes: '300x450', type: 'image/jpeg' }]
+  });
+  const acts = {
+    play: () => a.play(), pause: () => a.pause(), stop: () => { a.pause(); a.currentTime = 0; },
+    seekbackward: d => a.currentTime = Math.max(0, a.currentTime - (d.seekOffset || 15)),
+    seekforward: d => a.currentTime = Math.min(a.duration, a.currentTime + (d.seekOffset || 30)),
+    seekto: d => a.currentTime = d.seekTime,
+    previoustrack: () => a.currentTime = 0, nexttrack: () => a.currentTime = Math.max(0, a.duration - 5),
+  };
+  for (const [name, fn] of Object.entries(acts)) {
+    try {
+      navigator.mediaSession.setActionHandler(name, d => { L('ACTION ' + name + ' ' + JSON.stringify(d || {})); fn(d || {}); });
+    } catch (e) { L('no action ' + name + ': ' + e.message); }
+  }
+}
+function pos() {
+  try { if (a.duration) navigator.mediaSession.setPositionState({ duration: a.duration, playbackRate: a.playbackRate, position: a.currentTime }); } catch (e) {}
+}
+for (const ev of ['play', 'playing', 'pause', 'seeking', 'seeked', 'waiting', 'stalled', 'ended', 'ratechange', 'loadedmetadata', 'canplaythrough'])
+  a.addEventListener(ev, () => { L('audio ' + ev + ' t=' + a.currentTime.toFixed(2) + ' rate=' + a.playbackRate + ' paused=' + a.paused + (ev === 'loadedmetadata' ? ' duration=' + a.duration.toFixed(2) : '')); pos(); });
+a.addEventListener('error', () => L('audio error ' + (a.error && a.error.code) + ' ' + (a.error && a.error.message)));
+setInterval(() => { s.textContent = 't=' + a.currentTime.toFixed(1) + ' / ' + (a.duration || 0).toFixed(1) + '  paused=' + a.paused + '  rate=' + a.playbackRate + '  buffered=' + (a.buffered.length ? a.buffered.end(a.buffered.length - 1).toFixed(1) : 0); }, 250);
+
+document.getElementById('play').onclick = () => a.play().then(() => L('play() ok (click)')).catch(e => L('play() failed ' + e.name));
+document.getElementById('pause').onclick = () => a.pause();
+document.getElementById('seek').onclick = () => { L('seek to 60 requested'); a.currentTime = 60; };
+document.getElementById('fast').onclick = () => { a.playbackRate = 1.5; L('rate 1.5 preservesPitch=' + a.preservesPitch); };
+document.getElementById('nav').onclick = () => { L('navigating away'); location.href = '/page2.html'; };
+
+// Test driver: a posted P keypress counts as a user gesture.
+document.addEventListener('keydown', e => { L('keydown ' + e.key); if (e.key === 'n' || e.key === 'N') { L('navigating away (key)'); location.href = '/page2.html'; return; } if (e.key === 'p' || e.key === 'P') a.play().then(() => L('play() ok (key)')).catch(err => L('play() failed ' + err.name)); });
+
+// Unattended run: try autoplay, then seek mid-file and change speed.
+a.play().then(() => L('autoplay ok')).catch(e => L('autoplay blocked: ' + e.name));
+setTimeout(() => { L('auto: seek to 60'); a.currentTime = 60; }, 6000);
+setTimeout(() => { a.playbackRate = 1.5; L('auto: rate 1.5 preservesPitch=' + a.preservesPitch); }, 10000);
+setTimeout(() => { L('auto: seek back to 20 (buffered region)'); a.currentTime = 20; }, 14000);
+</script></body></html>

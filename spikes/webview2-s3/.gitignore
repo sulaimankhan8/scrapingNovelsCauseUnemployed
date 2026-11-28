@@ -1,0 +1,5 @@
+bin/
+*.exe
+*.wav
+*.jpg
+s3.log

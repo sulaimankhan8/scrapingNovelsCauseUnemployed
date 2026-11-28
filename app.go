@@ -13,6 +13,7 @@ import (
 
 	"novelarchiver/internal/browser"
 	"novelarchiver/internal/library"
+	"novelarchiver/internal/listen"
 	"novelarchiver/internal/service"
 )
 
@@ -20,9 +21,10 @@ import (
 // in internal/service, shared with the Android app; this adds the Wails
 // event bus, the WebView2 site browser and desktop-only helpers.
 type App struct {
-	svc   *service.Service
-	manga *MangaApp
-	ctx   context.Context
+	svc    *service.Service
+	manga  *MangaApp
+	ctx    context.Context
+	listen *listen.Service // nil when the library couldn't be opened
 }
 
 // NewApp opens the library in %AppData% and attaches the site browser.
@@ -143,7 +145,62 @@ func (a *App) ExportEPUB(slug string) (*service.ExportResult, error) {
 func (a *App) GetActivity() *service.Activity { return a.svc.GetActivity() }
 func (a *App) GetSettings() service.Settings  { return a.svc.GetSettings() }
 func (a *App) SaveSettings(s service.Settings) (service.Settings, error) {
-	return a.svc.SaveSettings(s)
+	saved, err := a.svc.SaveSettings(s)
+	if err == nil {
+		a.applyListenSettings(saved)
+	}
+	return saved, err
+}
+
+// ---- Listen mode: the audio cache ----
+
+func (a *App) applyListenSettings(s service.Settings) {
+	if a.listen != nil {
+		ch, bytes := s.ListenLimits()
+		a.listen.SetLimits(listen.Limits{Chapters: ch, Bytes: bytes})
+		a.listen.SetRoles(listen.Roles{Narrator: s.ListenNarrator, System: s.ListenSystem})
+	}
+}
+
+// GetVoices reports the voice pack (downloaded or not) and its voices.
+func (a *App) GetVoices() (listen.PackStatus, error) {
+	if a.listen == nil {
+		return listen.PackStatus{}, errors.New("listening isn't available")
+	}
+	return a.listen.PackStatus(), nil
+}
+
+// DownloadVoices starts downloading the voice; progress arrives as
+// "voicepack" events.
+func (a *App) DownloadVoices() error {
+	if a.listen == nil {
+		return errors.New("listening isn't available")
+	}
+	a.listen.DownloadPack()
+	return nil
+}
+
+// CancelVoiceDownload stops the download (it resumes next time).
+func (a *App) CancelVoiceDownload() {
+	if a.listen != nil {
+		a.listen.CancelPackDownload()
+	}
+}
+
+// GetListeningAudio reports how much rendered audio is kept.
+func (a *App) GetListeningAudio() (listen.Usage, error) {
+	if a.listen == nil {
+		return listen.Usage{}, errors.New("listening isn't available")
+	}
+	return a.listen.Usage(), nil
+}
+
+// ClearListeningAudio deletes stored audio (it renders again when played).
+func (a *App) ClearListeningAudio() (listen.Usage, error) {
+	if a.listen == nil {
+		return listen.Usage{}, errors.New("listening isn't available")
+	}
+	return a.listen.ClearAudio(), nil
 }
 func (a *App) UpdateNovel(slug string) (map[string]any, error)  { return a.svc.UpdateNovel(slug) }
 func (a *App) RetryMissing(slug string) (map[string]any, error) { return a.svc.RetryMissing(slug) }

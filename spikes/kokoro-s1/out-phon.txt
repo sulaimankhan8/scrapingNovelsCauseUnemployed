@@ -1,0 +1,8 @@
+﻿"The monsters wanted minutes."
+   sherpa lexicon: 0.63s   Go phonemes: 1.66s   ði mˈɑnstəɹz wˈɑntᵻd mˈɪnəts.   missing=[]
+"The students believed him."
+   sherpa lexicon: 0.81s   Go phonemes: 1.44s   ði stˈudᵊnts bəlˈivd hˌɪm.   missing=[]
+"He looked at her and smiled."
+   sherpa lexicon: 1.41s   Go phonemes: 1.37s   hi lˈʊkt æt hɜɹ ænd smˈIld.   missing=[]
+"Alex opened the door, and the goblins charged towards him."
+   sherpa lexicon: 1.87s   Go phonemes: 2.96s   ˈælɪks ˈOpᵊnd ði dˈɔɹ, ænd ði ɡˈɑblənz ʧˈɑɹʤd tˈɔɹdz hˌɪm.   missing=[]

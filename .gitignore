@@ -30,6 +30,7 @@ node_modules/
 *.exe
 *.apk
 build/bin/
+build/voice/
 android/build/
 android/app/build/
 android/.gradle/

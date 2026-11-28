@@ -1,0 +1,32 @@
+﻿threads=4 voice=Miles  load 210ms  RAM before 9 MB, after load 132 MB
+first unit (cold): first audio after 169 ms, 3.0s of audio in 1.24s
+  endless-leve ch 3    units  60  audio  249.8s  synth   93.5s  RTF 0.374
+  investing-in ch 4    units  60  audio  228.8s  synth   75.2s  RTF 0.329
+  endless-leve ch 300  units  60  audio  279.4s  synth   92.1s  RTF 0.330
+TOTAL units 180  audio 758.0s  synth 260.9s  RTF 0.344  (keeps up to 2.9x playback)
+first audio per unit: median 60 ms, p95 86 ms, max 321 ms
+peak RAM 359 MB
+  FLAG 3.93x expected length: "Poke."
+  FLAG 2.18x expected length: "\"Nghh...\""
+  FLAG 2.45x expected length: "Poke Poke."
+  FLAG 5.19x expected length: "Ngh... Mnh..."
+  FLAG 3.51x expected length: "\"Nghh!\""
+  FLAG 3.27x expected length: "\"Dim!\""
+  FLAG 2.21x expected length: "\"Dim Dim.\""
+  FLAG 3.68x expected length: "\"Ow.\""
+  FLAG 2.33x expected length: "\"Dim Dim!\""
+  FLAG 2.01x expected length: "\"Arcana...\""
+  FLAG 2.02x expected length: "\"Status Open!\""
+  FLAG 2.17x expected length: "Alex Stratos."
+  FLAG 2.13x expected length: "Age: seventeen."
+  FLAG 2.34x expected length: "Mana: none."
+  FLAG 3.30x expected length: "Huf... Huf..."
+  FLAG 3.27x expected length: "\"agh!\""
+  FLAG 2.64x expected length: "Ha... Haha..."
+  FLAG 2.09x expected length: "But now..."
+  FLAG 2.63x expected length: "You...\""
+  FLAG 3.93x expected length: "Yes.\""
+  FLAG 2.05x expected length: "\"E-Excuse me?!\""
+  FLAG 2.00x expected length: "\"Oh... is that so?\""
+  FLAG 3.68x expected length: "Here."
+median speech rate 15.3 chars/s; flagged 23 of 180 units

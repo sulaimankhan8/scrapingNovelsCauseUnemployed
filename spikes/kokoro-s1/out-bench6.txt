@@ -1,0 +1,8 @@
+﻿threads=6 sid=3  load 6.389s  RAM before 12 MB, after load 469 MB
+  endless-leve ch 3    units  25  audio   74.9s  synth  278.4s  RTF 3.717
+  investing-in ch 4    units  25  audio   71.3s  synth  468.0s  RTF 6.565
+  endless-leve ch 300  units  25  audio  109.8s  synth  299.7s  RTF 2.730
+TOTAL units 75  audio 256.0s  synth 1046.0s  RTF 4.087  (keeps up to 0.2x playback)
+first unit (cold, clause-split): 4.438s for 1.7s of audio
+peak RAM 513 MB
+median speech rate 19.6 chars/s

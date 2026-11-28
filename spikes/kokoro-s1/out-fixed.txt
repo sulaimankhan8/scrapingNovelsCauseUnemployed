@@ -1,0 +1,19 @@
+﻿kokoro-s1.exe : D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx\csrc\offline-tts-kokoro-model-config.cc:Validate:100 WARNING: 
+--kokoro-lang is deprecated and ignored in sherpa-onnx >= v2.0.0. espeak-ng is no longer used. Language is determined 
+by the lexicon files you provide.
+At line:1 char:468
++ ... ne 0) { exit 1 }; & .\bin\kokoro-s1.exe fixed -threads 4 2>&1 | Out-F ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\a\sherpa-onn...es you provide.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+word-drop pairs, now through the Go phonemizer:
+  1.88s  "Soren looked at Ethea and smiled."
+  1.59s  "The monsters wanted minutes."
+  1.45s  "The students believed him."
+  2.11s  "Xiao Yan looked at Medusa and smiled."
+  1.77s  "The Aurhorn attacked the Thalorian."
+  1.03s  "Clara smiled."
+  0.78s  "Wanted."
+out/fixed_endless-leve_ch3.wav  103s, 26 clips, 0 too short
+out/fixed_investing-in_ch4.wav  100s, 29 clips, 0 too short

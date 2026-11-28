@@ -1,0 +1,62 @@
+﻿D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'Soren'
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'Ethea'
+1. 1.41s  "He looked at her and smiled."
+   1.32s  "Soren looked at Ethea and smiled."
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'Xiao'
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'Yan'
+2. 1.41s  "He looked at her and smiled."
+   1.71s  "Xiao Yan looked at Medusa and smiled."
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'Lv'
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'45'
+3. 1.92s  "She reached level forty-five today."
+   1.19s  "She reached Lv. 45 today."
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'STR'
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'15'
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'17'
+4. 2.47s  "His strength rose from fifteen to seventeen."
+   1.22s  "His STR rose from 15 to 17."
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'Aurhorn'
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'Thalorian'
+5. 1.58s  "The goblin attacked the guard."
+   1.03s  "The Aurhorn attacked the Thalorian."
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'wants'
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'monsters'
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'wanted'
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'minutes'
+6. 1.33s  "The monster wants a minute."
+   0.63s  "The monsters wanted minutes."
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'believes'
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'students'
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'believed'
+7. 1.06s  "The student believes him."
+   0.81s  "The students believed him."
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'Clara'
+8. 0.78s  "Clara smiled."
+   1.04s  "Mary smiled."
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'Monsters'
+9. 0.82s  "Monster."
+   0.25s  "Monsters."
+D:\a\sherpa-onnx\sherpa-onnx\sherpa-onnx/csrc/offline-tts-kokoro-impl.h:TokenizeFromLexiconStr:753 OOV word skipped: 
+'Wanted'
+10. 0.68s  "Want."
+   0.25s  "Wanted."

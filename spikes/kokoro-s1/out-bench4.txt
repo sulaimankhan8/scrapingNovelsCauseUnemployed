@@ -1,0 +1,15 @@
+﻿threads=4 sid=3  load 4.04s  RAM before 12 MB, after load 346 MB
+  endless-leve ch 3    units  60  audio  197.5s  synth  189.9s  RTF 0.962
+  investing-in ch 4    units  60  audio  177.6s  synth  220.5s  RTF 1.242
+  endless-leve ch 300  units  60  audio  233.5s  synth  251.0s  RTF 1.075
+TOTAL units 180  audio 608.5s  synth 661.5s  RTF 1.087  (keeps up to 0.9x playback)
+first unit (cold, clause-split): 1.994s for 1.7s of audio
+peak RAM 513 MB
+median speech rate 19.6 chars/s
+  FLAG 2.59x expected length: "Poke."
+  FLAG 0.55x expected length: "\"Nghh...\""
+  FLAG 0.45x expected length: "\"Arcana...\""
+  FLAG 2.56x expected length: "Yes.\""
+  FLAG 0.35x expected length: "Serenya inquired."
+  FLAG 2.45x expected length: "Here."
+flagged 6 of 180 units

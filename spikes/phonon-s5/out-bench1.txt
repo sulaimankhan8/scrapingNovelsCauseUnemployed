@@ -1,0 +1,8 @@
+﻿threads=1 voice=Miles  load 218ms  RAM before 9 MB, after load 130 MB
+first unit (cold): first audio after 239 ms, 3.0s of audio in 1.41s
+  endless-leve ch 3    units  25  audio   97.6s  synth   41.3s  RTF 0.424
+  investing-in ch 4    units  25  audio   93.8s  synth   38.7s  RTF 0.413
+  endless-leve ch 300  units  25  audio  125.6s  synth   52.5s  RTF 0.418
+TOTAL units 75  audio 317.0s  synth 132.6s  RTF 0.418  (keeps up to 2.4x playback)
+first audio per unit: median 67 ms, p95 109 ms, max 239 ms
+peak RAM 255 MB

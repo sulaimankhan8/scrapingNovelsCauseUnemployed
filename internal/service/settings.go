@@ -18,12 +18,25 @@ type Settings struct {
 	Revise       string `json:"revise"`       // all, recent, off
 	UpdateOnOpen bool   `json:"updateOnOpen"` // update all when the app opens
 	WifiOnly     bool   `json:"wifiOnly"`     // Android: pause on mobile data
+	// Listen mode keeps audio for recent chapters only: at most this many
+	// chapters (5, 10, 20, 50) and this many MB (250, 500, 1000, 2000).
+	ListenChapters int `json:"listenChapters"`
+	ListenMB       int `json:"listenMB"`
+	// The voices that read the story and the System's lines.
+	ListenNarrator string `json:"listenNarrator"`
+	ListenSystem   string `json:"listenSystem"`
+}
+
+// ListenLimits is the audio cache size: chapters and bytes.
+func (s Settings) ListenLimits() (chapters int, bytes int64) {
+	return s.ListenChapters, int64(s.ListenMB) << 20
 }
 
 // DefaultSettings are used until the user changes something.
 func DefaultSettings() Settings {
 	return Settings{Theme: "system", Chime: true, Notify: true, Speed: "balanced",
-		KeepImages: true, Revise: "all", WifiOnly: true}
+		KeepImages: true, Revise: "all", WifiOnly: true, ListenChapters: 10, ListenMB: 500,
+		ListenNarrator: "Miles", ListenSystem: "Maeve"}
 }
 
 func (s Settings) speed() int {
@@ -62,6 +75,22 @@ func (s *Settings) normalise() {
 	case "all", "recent", "off":
 	default:
 		s.Revise = d.Revise
+	}
+	switch s.ListenChapters {
+	case 5, 10, 20, 50:
+	default:
+		s.ListenChapters = d.ListenChapters
+	}
+	switch s.ListenMB {
+	case 250, 500, 1000, 2000:
+	default:
+		s.ListenMB = d.ListenMB
+	}
+	if s.ListenNarrator == "" || len(s.ListenNarrator) > 80 {
+		s.ListenNarrator = d.ListenNarrator
+	}
+	if s.ListenSystem == "" || len(s.ListenSystem) > 80 {
+		s.ListenSystem = d.ListenSystem
 	}
 }
 
